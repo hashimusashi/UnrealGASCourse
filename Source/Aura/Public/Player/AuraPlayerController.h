@@ -1,5 +1,7 @@
 // Copyright Greg Hennessey
 
+#pragma once
+
 #include "AuraPlayerController.generated.h"
 
 //Forward declarations
