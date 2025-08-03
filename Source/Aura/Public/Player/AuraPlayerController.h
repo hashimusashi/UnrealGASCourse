@@ -1,9 +1,11 @@
 // Copyright Greg Hennessey
 
 #pragma once
+#include "GameplayTagContainer.h"
 
 #include "AuraPlayerController.generated.h"
 
+class UAuraInputConfig;
 //Forward declarations
 class UInputMappingContext;
 class UInputAction;
@@ -39,4 +41,11 @@ private:
 
 	TScriptInterface<IEnemyInterface> LastActor;
 	TScriptInterface<IEnemyInterface> ThisActor;
+
+	void AbilityInputTagPressed(FGameplayTag InputTag);
+	void AbilityInputTagReleased(FGameplayTag InputTag);
+	void AbilityInputTagHeld(FGameplayTag InputTag);
+
+	UPROPERTY(EditDefaultsOnly, Category="Input")
+	TObjectPtr<UAuraInputConfig> InputConfig;
 };
