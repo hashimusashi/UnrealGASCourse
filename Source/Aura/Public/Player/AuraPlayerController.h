@@ -77,4 +77,6 @@ private:
 
 	//Are we targeting something? Therefore should we move or attack?
 	bool bTargeting = false;
+
+	void Autorun();
 };
