@@ -8,7 +8,7 @@
 void UAuraAbilitySystemComponent::AbilityActorInfoSet()
 {
 	//Add Object "Binds" this function to the delegate OnGameplayEffectAppliedDelegateToSelf
-	OnGameplayEffectAppliedDelegateToSelf.AddUObject(this, &UAuraAbilitySystemComponent::EffectApplied);
+	OnGameplayEffectAppliedDelegateToSelf.AddUObject(this, &UAuraAbilitySystemComponent::CLientEffectApplied_Implementation);
 
 	/*const FAuraGameplayTags GameplayTags = FAuraGameplayTags::Get();
 	GEngine->AddOnScreenDebugMessage(
@@ -65,8 +65,8 @@ void UAuraAbilitySystemComponent::AbilityInputTagReleased(const FGameplayTag& In
 	}
 }
 
-void UAuraAbilitySystemComponent::EffectApplied(UAbilitySystemComponent* AbilitySystemComponent,
-                                                const FGameplayEffectSpec& EffectSpec, FActiveGameplayEffectHandle ActiveEffectHandle)
+void UAuraAbilitySystemComponent::CLientEffectApplied_Implementation(UAbilitySystemComponent* AbilitySystemComponent,
+                                                                     const FGameplayEffectSpec& EffectSpec, FActiveGameplayEffectHandle ActiveEffectHandle)
 {
 	FGameplayTagContainer TagContainer;
 	EffectSpec.GetAllAssetTags(TagContainer);
